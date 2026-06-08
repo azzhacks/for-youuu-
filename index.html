@@ -1,0 +1,646 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>💖 hey zainab 💖 - Do You Like Me?</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none; /* prevent accidental text selection */
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #ff9a9e 0%, #fad0c4 50%, #fecfef 100%);
+            font-family: 'Segoe UI', 'Quicksand', system-ui, -apple-system, 'Poppins', 'Comic Neue', cursive;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow-x: hidden;
+            cursor: default;
+            padding: 16px;
+            touch-action: pan-y; /* allow vertical scroll but keep horizontal for buttons safe */
+        }
+
+        /* Floating hearts and balloons animation container */
+        .floating-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .heart, .balloon {
+            position: absolute;
+            bottom: -60px;
+            animation: floatUp linear infinite;
+            opacity: 0.75;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.15));
+            pointer-events: none;
+        }
+
+        .heart {
+            color: #ff2d5a;
+            text-shadow: 0 0 2px #ff88aa;
+        }
+
+        .balloon {
+            filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.2));
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0.9;
+            }
+            100% {
+                transform: translateY(-120vh) rotate(12deg);
+                opacity: 0;
+            }
+        }
+
+        /* Main love card */
+        .love-card {
+            background: rgba(255, 245, 240, 0.96);
+            backdrop-filter: blur(5px);
+            border-radius: 72px 72px 85px 85px;
+            box-shadow: 0 30px 45px rgba(255, 60, 100, 0.4), 0 0 0 10px rgba(255, 220, 210, 0.7);
+            max-width: 560px;
+            width: 100%;
+            padding: 1.8rem 1.5rem 2.5rem;
+            text-align: center;
+            z-index: 20;
+            transition: all 0.2s ease;
+            border: 2px solid rgba(255, 245, 220, 0.9);
+        }
+
+        .flirty-text {
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: #c72a4f;
+            text-shadow: 2px 2px 0 #ffbfcc;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.3px;
+            word-break: keep-all;
+        }
+
+        .question {
+            font-size: 1.8rem;
+            background: linear-gradient(135deg, #ff3b6f, #ff8aa8);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            font-weight: 800;
+            margin: 12px 0 8px;
+        }
+
+        .sub-msg {
+            font-size: 1.1rem;
+            color: #b13e5c;
+            background: #fff0e7;
+            display: inline-block;
+            padding: 6px 18px;
+            border-radius: 40px;
+            margin-bottom: 20px;
+            font-weight: 600;
+            box-shadow: inset 0 1px 3px #ffb6c1, 0 3px 6px rgba(0,0,0,0.05);
+        }
+
+        /* button container - flexible for mobile */
+        .button-panel {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin: 20px 0 18px;
+            position: relative;
+            align-items: center;
+            min-height: 110px;
+        }
+
+        /* YES button - always clickable, big and loveable */
+        .yes-btn {
+            background: linear-gradient(120deg, #ff5e7e, #ff3366);
+            border: none;
+            padding: 14px 28px;
+            font-size: 1.8rem;
+            font-weight: bold;
+            font-family: inherit;
+            color: white;
+            border-radius: 60px;
+            cursor: pointer;
+            box-shadow: 0 12px 20px rgba(255, 50, 80, 0.5);
+            transition: transform 0.2s, box-shadow 0.2s;
+            letter-spacing: 2px;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            touch-action: manipulation;
+        }
+
+        .yes-btn:active {
+            transform: scale(0.96);
+            box-shadow: 0 6px 12px rgba(255, 50, 80, 0.5);
+        }
+
+        /* No button wrapper - relative container to allow absolute movement for both mouse and touch */
+        .no-btn-wrapper {
+            position: relative;
+            display: inline-block;
+            min-width: 130px;
+            height: 68px;
+            touch-action: none;
+        }
+
+        .no-btn {
+            background: #b0b0b0;
+            border: none;
+            padding: 12px 26px;
+            font-size: 1.7rem;
+            font-weight: bold;
+            font-family: inherit;
+            color: #3e2a2f;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: left 0.07s linear, top 0.07s linear, transform 0.1s;
+            background: #cfcfcf;
+            box-shadow: 0 7px 0 #8f8f8f;
+            letter-spacing: 1px;
+            white-space: nowrap;
+            touch-action: none;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        /* response message */
+        .response-message {
+            margin-top: 20px;
+            font-size: 1.4rem;
+            font-weight: bold;
+            background: #ffffffdb;
+            border-radius: 50px;
+            padding: 12px 14px;
+            transition: 0.2s;
+            color: #b13a5a;
+            border-left: 6px solid #ff4d6d;
+            border-right: 6px solid #ff4d6d;
+            backdrop-filter: blur(2px);
+        }
+
+        .heart-beat {
+            animation: pulse 0.5s cubic-bezier(0.4, 1.2, 0.6, 1) 2;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); background: #ffeef4; }
+            50% { transform: scale(1.02); background: #ffdce6; box-shadow: 0 0 18px #ff6b8b; }
+            100% { transform: scale(1); background: #ffffffdb; }
+        }
+
+        .extra-love {
+            margin-top: 18px;
+            font-size: 1.5rem;
+            transition: all 0.3s;
+        }
+
+        footer {
+            margin-top: 20px;
+            font-size: 0.75rem;
+            color: #c95c74;
+            opacity: 0.85;
+        }
+
+        /* mobile specific adjustments */
+        @media (max-width: 550px) {
+            .love-card {
+                padding: 1.4rem 1rem 2rem;
+                border-radius: 55px;
+            }
+            .flirty-text {
+                font-size: 1.7rem;
+            }
+            .question {
+                font-size: 1.5rem;
+            }
+            .yes-btn {
+                padding: 12px 24px;
+                font-size: 1.5rem;
+            }
+            .no-btn {
+                padding: 10px 22px;
+                font-size: 1.4rem;
+            }
+            .button-panel {
+                gap: 20px;
+                min-height: 100px;
+            }
+            .no-btn-wrapper {
+                min-width: 110px;
+                height: 62px;
+            }
+            .sub-msg {
+                font-size: 0.95rem;
+            }
+            .response-message {
+                font-size: 1.2rem;
+            }
+        }
+
+        /* tiny heart animation for fleeing */
+        .fleeing-heart {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            font-size: 22px;
+            transition: all 0.45s ease-out;
+            filter: drop-shadow(0 0 3px hotpink);
+        }
+    </style>
+</head>
+<body>
+
+<div class="floating-elements" id="floatingContainer"></div>
+
+<div class="love-card" id="loveCard">
+    <div class="flirty-text">💕 ooye chota don  💕</div>
+    <div class="question">🌸 Do you like me? 🌸</div>
+    <div class="sub-msg">✨ your heart knows the answer ✨</div>
+
+    <div class="button-panel" id="buttonPanel">
+        <!-- YES button with love -->
+        <button class="yes-btn" id="yesBtn">💖 YES! 💖</button>
+
+        <!-- NO button wrapper - evasive zone -->
+        <div class="no-btn-wrapper" id="noWrapper">
+            <button class="no-btn" id="noBtn">😅 No 😅</button>
+        </div>
+    </div>
+
+    <div id="responseArea" class="response-message" style="display: none;"></div>
+    <div class="extra-love" id="extraLove">💗 💖 💘 💕 💞 💓</div>
+    <footer>❤️ maan javo na yaar please😭  ❤️</footer>
+</div>
+
+<script>
+    (function() {
+        // DOM elements
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const noWrapper = document.getElementById('noWrapper');
+        const responseDiv = document.getElementById('responseArea');
+        const extraLoveSpan = document.getElementById('extraLove');
+        const floatingContainer = document.getElementById('floatingContainer');
+        
+        let alreadyLoved = false;
+        
+        // ------ Floating Hearts & Balloons (love ambiance) ------
+        function createFloatingElement(type) {
+            const el = document.createElement('div');
+            if (type === 'heart') {
+                const heartsList = ['💖', '💗', '💓', '💕', '💞', '💘', '❤️', '🧡', '💛', '💚', '💜', '💝', '❣️'];
+                el.innerHTML = heartsList[Math.floor(Math.random() * heartsList.length)];
+                el.classList.add('heart');
+            } else {
+                const balloonsList = ['🎈', '🎈', '🎀', '🎀', '💖🎈', '❤️‍🔥', '🎈❤️', '💝'];
+                el.innerHTML = balloonsList[Math.floor(Math.random() * balloonsList.length)];
+                el.classList.add('balloon');
+            }
+            const size = Math.random() * 1.4 + 1;
+            el.style.fontSize = `${size}rem`;
+            el.style.left = `${Math.random() * 100}%`;
+            const duration = Math.random() * 7 + 5;
+            el.style.animationDuration = `${duration}s`;
+            el.style.animationDelay = `${Math.random() * 5}s`;
+            el.style.opacity = Math.random() * 0.6 + 0.3;
+            floatingContainer.appendChild(el);
+            el.addEventListener('animationend', () => {
+                if (el.parentNode) el.remove();
+            });
+        }
+        
+        function startBackgroundAnimation() {
+            for (let i = 0; i < 28; i++) {
+                setTimeout(() => {
+                    createFloatingElement(Math.random() > 0.55 ? 'heart' : 'balloon');
+                }, i * 100);
+            }
+            setInterval(() => {
+                if (!alreadyLoved || document.hasFocus()) {
+                    createFloatingElement(Math.random() > 0.6 ? 'heart' : 'balloon');
+                    if (Math.random() > 0.7) createFloatingElement('heart');
+                }
+            }, 800);
+        }
+        startBackgroundAnimation();
+        
+        // Helper: burst of hearts at given coordinates (touch/click)
+        function burstHearts(x, y) {
+            for (let i = 0; i < 22; i++) {
+                const heartDiv = document.createElement('div');
+                heartDiv.innerHTML = ['💖','💗','❤️','💘','💕','💞','💝'][Math.floor(Math.random()*7)];
+                heartDiv.className = 'fleeing-heart';
+                heartDiv.style.left = (x + (Math.random() - 0.5) * 100) + 'px';
+                heartDiv.style.top = (y + (Math.random() - 0.5) * 90) + 'px';
+                heartDiv.style.fontSize = (Math.random() * 28 + 16) + 'px';
+                heartDiv.style.opacity = '0.95';
+                heartDiv.style.transform = `rotate(${Math.random() * 70 - 35}deg) scale(0.8)`;
+                document.body.appendChild(heartDiv);
+                setTimeout(() => {
+                    heartDiv.style.transform = `translateY(-70px) translateX(${(Math.random() - 0.5) * 60}px) scale(1.3)`;
+                    heartDiv.style.opacity = '0';
+                }, 20);
+                setTimeout(() => heartDiv.remove(), 900);
+            }
+        }
+        
+        // ----- EVASIVE "NO" BUTTON LOGIC (supports both MOUSE and TOUCH on mobile) -----
+        // setup absolute positioning inside wrapper
+        noWrapper.style.position = 'relative';
+        noWrapper.style.display = 'inline-block';
+        const updateWrapperSize = () => {
+            if (!noBtn || !noWrapper) return;
+            const btnH = noBtn.offsetHeight;
+            noWrapper.style.minHeight = `${btnH + 10}px`;
+            noWrapper.style.height = 'auto';
+        };
+        
+        // initial positions
+        noBtn.style.position = 'absolute';
+        noBtn.style.top = '0px';
+        noBtn.style.left = '0px';
+        noBtn.style.transition = 'left 0.07s linear, top 0.07s linear';
+        
+        // function to move button away from given point (x, y) in viewport
+        function moveNoButtonAwayFromPoint(clientX, clientY) {
+            if (alreadyLoved) return false;
+            if (!noWrapper || !noBtn) return false;
+            const wrapperRect = noWrapper.getBoundingClientRect();
+            const btnW = noBtn.offsetWidth;
+            const btnH = noBtn.offsetHeight;
+            const maxLeft = wrapperRect.width - btnW;
+            const maxTop = wrapperRect.height - btnH;
+            if (maxLeft < 0 || maxTop < 0) return true;
+            
+            // get current absolute left/top
+            let curLeft = parseFloat(noBtn.style.left);
+            let curTop = parseFloat(noBtn.style.top);
+            if (isNaN(curLeft)) curLeft = 0;
+            if (isNaN(curTop)) curTop = 0;
+            
+            // button center in global coords
+            const btnCenterX = wrapperRect.left + curLeft + btnW / 2;
+            const btnCenterY = wrapperRect.top + curTop + btnH / 2;
+            const dx = clientX - btnCenterX;
+            const dy = clientY - btnCenterY;
+            const distance = Math.hypot(dx, dy);
+            
+            // if too close (within 80px) -> escape!
+            if (distance < 85) {
+                const angle = Math.atan2(dy, dx);
+                let moveX = Math.cos(angle) * 65;
+                let moveY = Math.sin(angle) * 65;
+                // add playful randomness
+                moveX += (Math.random() - 0.5) * 30;
+                moveY += (Math.random() - 0.5) * 30;
+                let newLeft = curLeft - moveX;
+                let newTop = curTop - moveY;
+                // clamp inside wrapper
+                newLeft = Math.min(maxLeft, Math.max(0, newLeft));
+                newTop = Math.min(maxTop, Math.max(0, newTop));
+                
+                noBtn.style.left = newLeft + 'px';
+                noBtn.style.top = newTop + 'px';
+                // small scale effect
+                noBtn.style.transform = 'scale(0.94)';
+                setTimeout(() => { if(noBtn && !alreadyLoved) noBtn.style.transform = ''; }, 130);
+                
+                // create fleeing hearts / poof effect at cursor
+                const poof = document.createElement('div');
+                poof.innerHTML = '💨💕';
+                poof.style.position = 'fixed';
+                poof.style.left = clientX - 15 + 'px';
+                poof.style.top = clientY - 15 + 'px';
+                poof.style.fontSize = '26px';
+                poof.style.pointerEvents = 'none';
+                poof.style.opacity = '0.9';
+                poof.style.zIndex = '10000';
+                poof.style.transition = 'all 0.4s';
+                document.body.appendChild(poof);
+                setTimeout(() => {
+                    poof.style.opacity = '0';
+                    poof.style.transform = 'translateX(20px) translateY(-25px)';
+                }, 20);
+                setTimeout(() => poof.remove(), 550);
+                return true;
+            }
+            return false;
+        }
+        
+        // Handle mouse move globally if near no button area (desktop)
+        function onGlobalMove(e) {
+            if (alreadyLoved) return;
+            const mouseX = e.clientX, mouseY = e.clientY;
+            if (!noBtn) return;
+            const btnRect = noBtn.getBoundingClientRect();
+            const zone = 95;
+            if (mouseX > btnRect.left - zone && mouseX < btnRect.right + zone &&
+                mouseY > btnRect.top - zone && mouseY < btnRect.bottom + zone) {
+                moveNoButtonAwayFromPoint(mouseX, mouseY);
+            }
+        }
+        
+        // TOUCH EVENT FOR MOBILE: detect touch on No button or near it
+        function handleTouchStart(e) {
+            if (alreadyLoved) return;
+            const touch = e.touches[0];
+            if (!touch) return;
+            const touchX = touch.clientX, touchY = touch.clientY;
+            if (!noBtn) return;
+            const btnRect = noBtn.getBoundingClientRect();
+            const expanded = 85;
+            const isNear = (touchX > btnRect.left - expanded && touchX < btnRect.right + expanded &&
+                            touchY > btnRect.top - expanded && touchY < btnRect.bottom + expanded);
+            if (isNear) {
+                e.preventDefault();  // prevent default tap to avoid accidental click
+                moveNoButtonAwayFromPoint(touchX, touchY);
+                // additional haptic effect simulation
+                noBtn.style.transform = 'scale(0.92)';
+                setTimeout(() => { if(noBtn && !alreadyLoved) noBtn.style.transform = ''; }, 150);
+                return false;
+            }
+        }
+        
+        function handleTouchMove(e) {
+            if (alreadyLoved) return;
+            const touch = e.touches[0];
+            if (touch && noBtn) {
+                const touchX = touch.clientX, touchY = touch.clientY;
+                const btnRect = noBtn.getBoundingClientRect();
+                const distToButton = Math.hypot(touchX - (btnRect.left + btnRect.width/2), touchY - (btnRect.top + btnRect.height/2));
+                if (distToButton < 100) {
+                    e.preventDefault();
+                    moveNoButtonAwayFromPoint(touchX, touchY);
+                }
+            }
+        }
+        
+        // Also directly on no button for any tap or hover surrogate
+        function onNoBtnDirect(e) {
+            if (alreadyLoved) return;
+            e.preventDefault();
+            e.stopPropagation();
+            let clientX, clientY;
+            if (e.touches) {
+                if (e.touches.length) {
+                    clientX = e.touches[0].clientX;
+                    clientY = e.touches[0].clientY;
+                } else if (e.changedTouches) {
+                    clientX = e.changedTouches[0].clientX;
+                    clientY = e.changedTouches[0].clientY;
+                } else {
+                    clientX = e.clientX;
+                    clientY = e.clientY;
+                }
+            } else {
+                clientX = e.clientX;
+                clientY = e.clientY;
+            }
+            if (clientX !== undefined) {
+                moveNoButtonAwayFromPoint(clientX, clientY);
+            } else {
+                // fallback: move randomly
+                const wrapperRect = noWrapper.getBoundingClientRect();
+                const randomX = wrapperRect.left + wrapperRect.width/2 + (Math.random() - 0.5)*100;
+                const randomY = wrapperRect.top + wrapperRect.height/2 + (Math.random() - 0.5)*80;
+                moveNoButtonAwayFromPoint(randomX, randomY);
+            }
+            return false;
+        }
+        
+        // register events for desktop & mobile
+        document.body.addEventListener('mousemove', onGlobalMove);
+        noBtn.addEventListener('mouseenter', onNoBtnDirect);
+        noBtn.addEventListener('click', onNoBtnDirect);
+        noBtn.addEventListener('mousedown', onNoBtnDirect);
+        // Touch events: mobile
+        noBtn.addEventListener('touchstart', onNoBtnDirect, { passive: false });
+        noBtn.addEventListener('touchmove', handleTouchMove, { passive: false });
+        document.body.addEventListener('touchstart', handleTouchStart, { passive: false });
+        document.body.addEventListener('touchmove', handleTouchMove, { passive: false });
+        
+        // YES button magic with full love explosion
+        function onYesClick(e) {
+            if (alreadyLoved) return;
+            alreadyLoved = true;
+            let clickX, clickY;
+            if (e.touches) {
+                if (e.touches.length) { clickX = e.touches[0].clientX; clickY = e.touches[0].clientY; }
+                else if (e.changedTouches) { clickX = e.changedTouches[0].clientX; clickY = e.changedTouches[0].clientY; }
+                else { clickX = e.clientX; clickY = e.clientY; }
+            } else {
+                clickX = e.clientX; clickY = e.clientY;
+            }
+            if (!clickX) {
+                const rect = yesBtn.getBoundingClientRect();
+                clickX = rect.left + rect.width/2;
+                clickY = rect.top + rect.height/2;
+            }
+            burstHearts(clickX, clickY);
+            
+            responseDiv.style.display = 'block';
+            responseDiv.innerHTML = '💖 YAY! I KNEW IT! 💖<br>✨ you made my day  ✨<br>💘💘💘💘💘';
+            responseDiv.classList.add('heart-beat');
+            setTimeout(() => responseDiv.classList.remove('heart-beat'), 700);
+            
+            // Extra balloon shower
+            for (let i = 0; i < 45; i++) {
+                setTimeout(() => {
+                    createFloatingElement(Math.random() > 0.3 ? 'heart' : 'balloon');
+                }, i * 55);
+            }
+            extraLoveSpan.innerHTML = '💗💗  i like youu soo muchh 😭😭  💗💗<br> 💕💞💓💖💘❤️‍🔥💝';
+            extraLoveSpan.style.fontSize = '1.8rem';
+            extraLoveSpan.style.animation = 'pulse 0.6s infinite';
+            
+            // Disable no button entirely, make it harmless
+            noBtn.disabled = true;
+            noBtn.style.opacity = '0.5';
+            noBtn.style.cursor = 'default';
+            noBtn.innerText = '💘 Loved! 💘';
+            noBtn.style.transform = 'scale(0.95)';
+            // remove event listeners
+            document.body.removeEventListener('mousemove', onGlobalMove);
+            noBtn.removeEventListener('mouseenter', onNoBtnDirect);
+            noBtn.removeEventListener('click', onNoBtnDirect);
+            noBtn.removeEventListener('mousedown', onNoBtnDirect);
+            noBtn.removeEventListener('touchstart', onNoBtnDirect);
+            document.body.removeEventListener('touchstart', handleTouchStart);
+            document.body.removeEventListener('touchmove', handleTouchMove);
+            noBtn.style.position = 'relative';
+            noBtn.style.left = 'auto';
+            noBtn.style.top = 'auto';
+            noWrapper.style.minHeight = 'auto';
+            
+            // change background gradient for celebration
+            document.body.style.background = "linear-gradient(145deg, #ffb7c5, #ffe0e7)";
+            const card = document.querySelector('.love-card');
+            card.style.boxShadow = "0 0 0 8px gold, 0 35px 50px rgba(255,80,120,0.7)";
+            card.style.transition = "0.4s";
+        }
+        
+        yesBtn.addEventListener('click', onYesClick);
+        yesBtn.addEventListener('touchstart', onYesClick, { passive: false });
+        
+        // initial cute tease message
+        function initialTease() {
+            if (!alreadyLoved) {
+                responseDiv.style.display = 'block';
+                responseDiv.innerHTML = '💌 Pssst... just click YES, you know you want to 💌';
+                responseDiv.style.background = "#fff0f3";
+                setTimeout(() => {
+                    if (!alreadyLoved) responseDiv.style.display = 'none';
+                }, 2800);
+            }
+        }
+        setTimeout(initialTease, 700);
+        
+        // resize handler to reset no button position inside wrapper boundaries
+        window.addEventListener('resize', () => {
+            if (!alreadyLoved && noBtn && noWrapper) {
+                updateWrapperSize();
+                const maxLeft = noWrapper.clientWidth - noBtn.offsetWidth;
+                const maxTop = noWrapper.clientHeight - noBtn.offsetHeight;
+                let currLeft = parseFloat(noBtn.style.left);
+                let currTop = parseFloat(noBtn.style.top);
+                if (isNaN(currLeft)) currLeft = 0;
+                if (isNaN(currTop)) currTop = 0;
+                if (currLeft > maxLeft) currLeft = Math.max(0, maxLeft);
+                if (currTop > maxTop) currTop = Math.max(0, maxTop);
+                noBtn.style.left = currLeft + 'px';
+                noBtn.style.top = currTop + 'px';
+                if (maxLeft <= 0) noBtn.style.left = '0px';
+                if (maxTop <= 0) noBtn.style.top = '0px';
+            }
+        });
+        
+        window.addEventListener('load', () => {
+            updateWrapperSize();
+            noBtn.style.left = '0px';
+            noBtn.style.top = '0px';
+        });
+    })();
+</script>
+</body>
+</html>
+```
